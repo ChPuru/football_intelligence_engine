@@ -1,0 +1,33 @@
+# Model Configuration
+
+models:
+  # Player/Ball Detection
+  player_detector:
+    name: "YOLOv8 Football"
+    path: "models/yolov8_football.pt"
+    classes:
+      0: "player"
+      1: "goalkeeper"
+      2: "referee"
+      3: "ball"
+    input_size: 640
+  
+  # Field Keypoints Detection (for homography)
+  keypoint_detector:
+    name: "YOLOv8 Pitch Keypoints"
+    path: "models/yolov8_keypoints.pt"
+    classes:
+      0: "corner_left_top"
+      1: "corner_right_top"
+      2: "corner_left_bottom"
+      3: "corner_right_bottom"
+      4: "penalty_left"
+      5: "penalty_right"
+      6: "center_circle"
+      7: "center_line"
+    input_size: 640
+
+# Download URLs (for automatic model fetching)
+downloads:
+  player_detector: "https://example.com/models/yolov8_football.pt"
+  keypoint_detector: "https://example.com/models/yolov8_keypoints.pt"

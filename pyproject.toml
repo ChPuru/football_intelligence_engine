@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "football-intelligence-engine"
+version = "1.0.0"
+description = "Football Intelligence & Tactical Insight Engine - CV, Analytics, Prediction, and AI Insights"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "Football Intelligence Team"}
+]
+keywords = ["football", "analytics", "computer-vision", "machine-learning", "tactics", "prediction"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+
+dependencies = [
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "scipy>=1.10.0",
+    "opencv-python>=4.8.0",
+    "scikit-learn>=1.3.0",
+    "ultralytics>=8.0.0",
+    "streamlit>=1.28.0",
+    "matplotlib>=3.7.0",
+    "plotly>=5.15.0",
+    "pyyaml>=6.0",
+    "pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "mypy>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/football_intelligence_engine"
+Documentation = "https://github.com/yourusername/football_intelligence_engine#readme"
+Repository = "https://github.com/yourusername/football_intelligence_engine"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 120
+target-version = ["py38", "py39", "py310", "py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 120

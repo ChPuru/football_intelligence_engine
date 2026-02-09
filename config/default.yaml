@@ -1,0 +1,91 @@
+# Football Intelligence Engine - Default Configuration
+
+# Vision Pipeline Settings
+vision:
+  detector:
+    model_path: "models/yolov8x.pt"
+    confidence_threshold: 0.3
+    batch_size: 20
+    device: "auto"  # "cpu", "cuda", or "auto"
+  
+  tracker:
+    track_activation_threshold: 0.25
+    lost_track_buffer: 30
+    minimum_matching_threshold: 0.8
+    frame_rate: 24
+  
+  team_classifier:
+    n_clusters: 2
+    color_space: "lab"  # "rgb" or "lab"
+    sample_region: "upper_body"  # Region to sample for jersey color
+  
+  tactical_projection:
+    pitch_length: 105.0  # meters
+    pitch_width: 68.0    # meters
+    homography_update_threshold: 50.0  # MSE threshold
+
+# Analytics Settings
+analytics:
+  possession:
+    ball_proximity_threshold: 2.0  # meters
+    min_possession_duration: 0.5   # seconds
+  
+  player_metrics:
+    speed_window_frames: 5
+    distance_unit: "meters"
+    speed_unit: "km/h"
+  
+  spatial:
+    zone_divisions: [3, 3]  # 3x3 grid
+    heatmap_resolution: [50, 75]
+
+# Tactical Intelligence Settings
+tactical:
+  dominance:
+    territorial_weight: 0.4
+    possession_weight: 0.4
+    pressing_weight: 0.2
+  
+  momentum:
+    window_size: 300  # frames (about 12.5 seconds at 24fps)
+    smoothing_factor: 0.3
+  
+  weakness:
+    defensive_gap_threshold: 15.0  # meters
+    pressure_delay_threshold: 2.0  # seconds
+
+# Prediction Settings
+prediction:
+  model_type: "poisson"
+  historical_weight: 0.7
+  form_weight: 0.3
+  interpretability:
+    n_features: 10
+    method: "shap"
+
+# Insight Generation Settings
+insights:
+  llm:
+    provider: "openai"
+    model: "gpt-4"
+    temperature: 0.7
+    max_tokens: 500
+  
+  report:
+    include_visualizations: true
+    language: "en"
+    style: "professional"
+
+# Visualization Settings
+visualization:
+  pitch_colors:
+    grass: "#2E8B57"
+    lines: "#FFFFFF"
+    team_1: "#FF4444"
+    team_2: "#4444FF"
+    ball: "#FFFF00"
+  
+  overlay:
+    opacity: 0.6
+    font_scale: 0.5
+    line_thickness: 2
